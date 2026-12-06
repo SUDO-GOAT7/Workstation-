@@ -1,0 +1,23 @@
+name: Deploy to Hugging Face Space
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'deploy/**'
+      - '.github/workflows/sync-to-hf.yml'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push deploy folder to HF Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git config user.name "SUDO-GOAT7"
+          git config user.email "SUDO-GOAT7@users.noreply.github.com"
+          git subtree split --prefix=deploy -b hf-deploy
+          git push https://SUDOGOAT7:$HF_TOKEN@huggingface.co/spaces/SUDOGOAT7/Server hf-deploy:main --force
